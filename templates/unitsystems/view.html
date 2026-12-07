@@ -26,14 +26,12 @@
                         <table class="table table-sm table-striped">
                             <tr>
                                 <th class="col-md-3">Unit</th>
-                                <th class="col-md-5">Description</th>
-                                <th class="col-md-3">Type</th>
+                                <th class="col-md-9">Description</th>
                             </tr>
                             {% for unit in units %}
                                 <tr class="fs-7">
-                                    <td><a href="/units/view/{{ unit.id }}">{{ unit.name }}</a></td>
+                                    <td><a href="{% url 'unit view' unit.code %}">{{ unit.name }}</a></td>
                                     <td>{{ unit.description|safe }}</td>
-                                    <td>{{ unit.type }}</td>
                                 </tr>
                             {% endfor %}
                         </table>

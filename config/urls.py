@@ -28,4 +28,5 @@ urlpatterns = [
     path('quantities/', include('quantities.urls')),
     path('representations/', include('representations.urls')),
     path('vectors/', include('vectors.urls')),
+    path('', include('mcp_server.urls')),
 ]

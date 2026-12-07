@@ -1,10 +1,12 @@
 """ views for the units app """
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.views import View
 from units.models import *
-from django.http import JsonResponse
+from django.http import JsonResponse, StreamingHttpResponse
 from .forms import SearchForm
-
+from django.urls import reverse
+import csv
 import datetime
 
 
@@ -120,3 +122,109 @@ def search(request):
             return redirect('/api/')
     else:
         return None
+
+
+class CroissantView(View):
+    def get(self, request, dataset_id):
+        # fetch units
+        dataset = get_object_or_404(Units, pk=1)
+
+        # Build base data download URL (where the actual ML data lives)
+        data_url = request.build_absolute_uri(
+            reverse('dataset-download-csv', kwargs={'dataset_id': dataset.id})
+        )
+
+        croissant_schema = {
+            "@context": {
+                "@language": "en",
+                "@vocab": "https://schema.org",
+                "column": "sc:column",
+                "data": "sc:dataUnit",
+                "dataType": "sc:dataType",
+                "extract": "sc:extract",
+                "field": "sc:field",
+                "fileProperty": "sc:fileProperty",
+                "format": "sc:encodingFormat",
+                "includes": "sc:includes",
+                "isLiveDataset": "sc:isLiveDataset",
+                "jsonPath": "sc:jsonPath",
+                "ml": "http://mlcommons.org",
+                "path": "sc:contentUrl",
+                "recordSet": "sc:recordSet",
+                "references": "sc:references",
+                "source": "sc:source",
+                "subField": "sc:subField",
+                "transform": "sc:transform"
+            },
+            "@type": "sc:Dataset",
+            "name": "My Django Hosted ML Dataset",
+            "description": "A customized machine learning dataset generated live from our platform.",
+            "license": "https://creativecommons.org",
+            "url": request.build_absolute_uri('/'),
+
+            # Resource Layer: Point to where the actual data resides
+            "distribution": [
+                {
+                    "@type": "cr:FileObject",
+                    "@id": "json-data-endpoint",
+                    "name": "data_file",
+                    "description": "The raw text and label rows.",
+                    "contentUrl": data_url,
+                    "encodingFormat": "application/json"
+                }
+            ],
+
+            # Structure & Semantic Layers
+            "recordSet": [
+                {
+                    "@type": "cr:RecordSet",
+                    "@id": "default",
+                    "name": "default",
+                    "field": [
+                        {
+                            "@type": "cr:Field",
+                            "@id": "default/text",
+                            "name": "text",
+                            "dataType": "sc:Text",
+                            "source": {"fileObject": "json-data-endpoint", "extract": {"jsonPath": "$.[*].text"}}
+                        },
+                        {
+                            "@type": "cr:Field",
+                            "@id": "default/label",
+                            "name": "label",
+                            "dataType": "sc:Integer",
+                            "source": {"fileObject": "json-data-endpoint", "extract": {"jsonPath": "$.[*].label"}}
+                        }
+                    ]
+                }
+            ]
+        }
+
+        # Return using the proper JSON-LD content type header
+        return JsonResponse(croissant_schema, content_type="application/ld+json")
+
+
+# views.py (Continued)
+
+class Echo:
+    """An object that implements just the write method of a file-like object."""
+
+    def write(self, value):
+        return value
+
+
+def dataset_download_csv(request, dataset_id):
+    dataset = get_object_or_404(Units, pk=1)
+    rows = dataset.rows.all().values_list('name', 'description', 'type')
+
+    pseudo_buffer = Echo()
+    writer = csv.writer(pseudo_buffer)
+
+    def generate_csv():
+        yield writer.writerow(['name', 'description', 'type'])
+        for row in rows:
+            yield writer.writerow(row)
+
+    response = StreamingHttpResponse(generate_csv(), content_type="text/csv")
+    response['Content-Disposition'] = f'attachment; filename="{dataset.name}.csv"'
+    return response

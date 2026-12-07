@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'quantitysystems',
     'representations',
     'corsheaders',
+    'mcp_server',
 ]
 # 'admin_extra_buttons'?
 

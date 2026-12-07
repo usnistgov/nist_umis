@@ -78,10 +78,12 @@ class Dimensionvectors(models.Model):
 class Quantitykinds(models.Model):
     name = models.CharField(max_length=128)
     shortname = models.CharField(max_length=128, null=True)
+    code = models.CharField(max_length=64, null=True)
     type = models.CharField(max_length=16, null=True)
     description = models.CharField(max_length=1024, null=True)
     symbol = models.CharField(max_length=64, null=True)
     shortcode = models.CharField(max_length=128, null=True)
+    dimvector = models.CharField(max_length=64, null=True)  # align with Quantities (QUDT spec)
     baseunit_id = models.IntegerField(null=True)
     unts = models.ManyToManyField('Units', through='QuantitykindsUnits')
     quantitysystem = models.ForeignKey(Quantitysystems, on_delete=models.PROTECT, db_column='quantitysystem_id')
@@ -104,6 +106,7 @@ class Unitsystems(models.Model):
     description = models.CharField(max_length=1024, null=True)
     abbrev = models.CharField(max_length=16, null=True)  # these are the QUDT SOU names
     wdurl = models.CharField(max_length=128, null=True)
+    unts = models.ManyToManyField('Units', through='UnitsUnitsystems')
     quantitysystem = models.ForeignKey(Quantitysystems, on_delete=models.PROTECT, db_column='quantitysystem_id')
     url = models.CharField(max_length=256, null=True)
     updated = models.DateTimeField(auto_now=True)
@@ -434,6 +437,7 @@ class Quantities(models.Model):
     units = models.CharField(max_length=512, null=True)
     description = models.TextField(null=True)
     text = models.TextField(null=True)
+    # qkind = models.ForeignKey(Quantitykinds, on_delete=models.PROTECT, db_column='qkind_id')
     dimvector = models.CharField(max_length=64, null=True)
     ddimvector = models.CharField(max_length=64, null=True)
     ndimvector = models.CharField(max_length=64, null=True)

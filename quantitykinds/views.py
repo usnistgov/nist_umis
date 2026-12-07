@@ -8,6 +8,8 @@ def index(request):
 
 
 def view(request, qkid):
-    qkind = Quantitykinds.objects.get(id=qkid)
-    quants = qkind.quantities_set.all()
-    return render(request, "../templates/quantitykinds/view.html", {'qkind': qkind, 'quants': quants})
+    qkind = Quantitykinds.objects.get(code=qkid)
+    units = qkind.unts.order_by('name')
+    quants = Quantities.objects.filter(dimvector=qkind.dimvector, ndimvector__isnull=True, ddimvector__isnull=True).order_by('name')
+    return render(request, "../templates/quantitykinds/view.html",
+                  {'qkind': qkind, 'units': units, 'quants': quants})

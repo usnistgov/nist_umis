@@ -12,7 +12,7 @@
                         <table class="table table-sm table-striped fs-6">
                             {% for qkind in qkinds %}
                                 <tr class="item">
-                                    <td class="col-3"><a href="/quantitykinds/view/{{ qkind.id }}">{{ qkind.name }}</a></td>
+                                    <td class="col-3"><a href="{% url 'quantitykind view' qkind.code %}">{{ qkind.name }}</a></td>
                                     <td class="col-9">
                                         {% if qkind.description %}
                                             {{ qkind.description|truncatewords:32 }}

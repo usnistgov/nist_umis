@@ -889,13 +889,13 @@ activities:si_ttl_generation20260330095303Z.ttl_generation a prov:Activity ;
     si:isDecisionOf <https://si-digital-framework.org/SI/decisions/SI-A-3.1> .
 
 <https://si-digital-framework.org/SI/decisions/SI-A-3.1.2> a si:SIDecision ;
-    rdfs:label "Presentation of a list of examples of SI derived units and adoption of special names for 14 of them "@en,
+    rdfs:label "Presentation of a list of examples.py of SI derived units and adoption of special names for 14 of them "@en,
         "Présentation d’une liste d’exemples d’unités SI dérivées et adoption d’un nom spécial pour 14 d’entre elles"@fr ;
     si:correspondingResolution cgpm:CGPM11-Res12 ;
     si:isDecisionOf <https://si-digital-framework.org/SI/decisions/SI-A-3.1> .
 
 <https://si-digital-framework.org/SI/decisions/SI-A-3.1.3> a si:SIDecision ;
-    rdfs:label "Lists some examples of derived units"@en,
+    rdfs:label "Lists some examples.py of derived units"@en,
         "Exemples d’unités dérivées"@fr ;
     si:correspondingResolution cgpm:CGPM13-Res6 ;
     si:isDecisionOf <https://si-digital-framework.org/SI/decisions/SI-A-3.1> .

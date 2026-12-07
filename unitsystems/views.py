@@ -14,7 +14,7 @@ def view(request, usid):
     """ view data about a specific unit """
     try:
         sys = Unitsystems.objects.get(id=usid)
-        units = sys.units_set.all()  # ordering causes duplication of rows, use ordering in 'meta' section of the model
+        units = sys.unts.all()  # ordering causes duplication of rows, use ordering in 'meta' section of the model
         return render(request, "../templates/unitsystems/view.html", {'sys': sys, 'units': units})
     except ObjectDoesNotExist:
         return redirect('/')

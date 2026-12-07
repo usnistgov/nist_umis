@@ -58,9 +58,15 @@ def oldview(request, uid: str = ''):
             qsys = Quantitysystems.objects.get(id=1)
             break
     dvs = list(set(dvs))
-    dv = dvs[0]
+    if dvs:
+        dv = dvs[0]
+    else:
+        dv = None
     types = list(set(dvs))
-    typ = types[0]
+    if types:
+        typ = types[0]
+    else:
+        typ = None
     data = unit.reps.all().filter(repsystem_id__isnull=False). \
         order_by('strng__string').exclude(repsystem__status='legacy')
     reps = {}
