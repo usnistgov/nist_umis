@@ -18,12 +18,12 @@
                     <div class="col-12">
                         <div class="table-responsive-u-view">
                             <table class="table table-sm table-striped fs-6">
-                                {% for key, units in data.items %}
+                                {% for quant in quants %}
                                     <tr class="qkind">
-                                        <td><b>{{ key }}</b>:
+                                        <td><b>{{ quant.name }}</b>:
                                             <span class="units">
-                                                {% for unit in units %}
-                                                    <a class="unit item" data-content="{{ unit.name|lower }}" href="/units/view/{{ unit.id }}"> {{ unit.name }} </a>
+                                                {% for unit in quant.unts.all %}
+                                                    <a class="unit item" data-content="{{ unit.name|lower }}" href="/units/view/{{ unit.code }}"> {{ unit.name }} </a>
                                                 {% endfor %}
                                             </span>
                                         </td>

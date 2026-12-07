@@ -15,7 +15,7 @@
                         {% if usyss %}
                             <b>Unit System{% if usyss.count > 1 %}s{% endif %}</b>:
                             {% for sys in usyss %}{% if forloop.counter > 1 %}, {% endif %}<a href="/unitsystems/view/{{ sys.usys.id }}">{{ sys.usys.abbrev }}</a>{% endfor %}
-                        {% if unit.usysts.all %}
+                        {% elif unit.usysts.all %}
                             <b>Unit System{% if unit.usysts.all|length > 1 %}s{% endif %}</b>:
                             {% for usys in unit.usysts.all %}
                                 <a href="{% url 'unit view' usys.id %}">{{ usys.name }}</a> {% if not forloop.last %}, {% endif %}

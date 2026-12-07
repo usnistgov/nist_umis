@@ -4,14 +4,15 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-django = "==6.1.2"
-pymysql = "==1.2.3"
 django-cors-headers = "*"
 beautifulsoup4 = "==4.15.0"
 soupsieve = "==3.0.3"
 typing-extensions = "==4.16.0"
 pylatexenc = "==2.11"
 pyparsing = "==3.3.3"
+django = "==6.1.4"
+pymysql = "==1.2.4"
+pytz = "==2026.6"
 
 [dev-packages]
 

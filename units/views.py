@@ -10,25 +10,9 @@ def home(request):
 
 
 def oldindex(request):
-    """ present an overview page about the system in the sds """
-    data = Units.objects.all().order_by('quantitykindsunits__quantitykind__name', 'name')
-    byq = {}
-    unitids = {}
-    for unit in data:
-        qkinds = unit.quantitykindsunits_set.all()
-        for qkind in qkinds:
-            if qkind.quantitykind.name not in byq.keys():
-                byq.update({qkind.quantitykind.name: []})
-                unitids.update({qkind.quantitykind.name: []})
-            if unit.id not in unitids[qkind.quantitykind.name]:
-                tmp = {'id': unit.id, 'name': unit.name}
-                unitids[qkind.quantitykind.name].append(unit.id)
-                byq[qkind.quantitykind.name].append(tmp)
-    # sort by key (order by in units call does not work because of multiple qkinds per unit possible)
-    tmp2 = list(byq.keys())
-    tmp2.sort()
-    data = {i: byq[i] for i in tmp2}
-    return render(request, "../templates/units/oldindex.html", {'data': data})
+    """ unit page organized by quantity """
+    quants = Quantitykinds.objects.all().order_by('name')
+    return render(request, "../templates/units/oldindex.html", {'quants': quants})
 
 
 def newindex(request):
@@ -47,32 +31,28 @@ def newindex(request):
     return render(request, "../templates/units/index.html", {'data': data})
 
 
-def oldview(request, uid):
+def oldview(request, uid: str = ''):
     """ view the different representations of a unit"""
-    if uid.isnumeric():
+    if uid != '':
         try:
-            uid = Units.objects.get(id=uid).id
+            unit = Units.objects.get(code=uid)
         except Units.DoesNotExist:
             return redirect('/')
-    elif isinstance(uid, str):
-        try:
-            uid = Units.objects.get(name=uid.lower()).id
-        except Units.DoesNotExist:
-            return redirect('/')
-    unit = Units.objects.get(id=uid)
-    qkinds = unit.quantitykindsunits_set.all()
-    usyss = unit.unitsunitsystems_set.all()
+    else:
+        return redirect('/')
+
+    # get unit data
+    qkinds = unit.qkinds.all()
+    usyss = unit.usysts.all()
     dvs = []
     quants = []
     types = []
     for qkind in qkinds:
-        dvs.append(qkind.quantitykind.dimensionvector.symbol)
-        types.append(qkind.quantitykind.type)
-        for quant in qkind.quantitykind.quantities_set.all():
-            quants.append(quant)
+        dvs.append(qkind.dimensionvector.symbol)
+        types.append(qkind.type)
+        quants.append(qkind)
     quants = list(set(quants))
     qsys = None
-    usyss = unit.usysts.all()
     for usys in usyss:
         if usys.id == 1:  # if the unit system is the SI then make the quantity system the ISQ. Otherwise empty
             qsys = Quantitysystems.objects.get(id=1)
@@ -81,12 +61,8 @@ def oldview(request, uid):
     dv = dvs[0]
     types = list(set(dvs))
     typ = types[0]
-    data = unit.representations_set.all().filter(repsystem_id__isnull=False). \
+    data = unit.reps.all().filter(repsystem_id__isnull=False). \
         order_by('strng__string').exclude(repsystem__status='legacy')
-    equsf = unit.equ_fromunit_related.all()
-    equst = unit.equ_tounit_related.all()
-    corsf = unit.cor_fromunit_related.all()
-    corst = unit.cor_tounit_related.all()
     reps = {}
     for rep in data:
         sg = rep.strng.string
@@ -107,52 +83,47 @@ def oldview(request, uid):
                   {'unit': unit, 'reps': reps, 'qkinds': qkinds, 'dv': dv, 'qsys': qsys, 'quants': quants, 'type': typ})
 
 
-def newview(request, uid):
-    """ view the different representations of a unit"""
-    if uid.isnumeric():
-        try:
-            uid = Wdunits.objects.get(id=uid).id
-        except Wdunits.DoesNotExist:
-            return redirect('/')
-    elif isinstance(uid, str):
-        try:
-            uid = Wdunits.objects.get(name=uid.lower()).id
-        except Wdunits.DoesNotExist:
-            return redirect('/')
-    wdunit = Wdunits.objects.get(id=uid)
-    qids = wdunit.wdquantswdunits_set.all().values_list('wdquant__quant__id', flat=True)
-    dvs = wdunit.wdquantswdunits_set.all().values_list('wdquant__isq', flat=True)
-    dvs = list(set(dvs))
-    dv = dvs[0]
-    dv = dv.replace('^', '').replace('{', '<sup>').replace('}', '</sup>').replace('\\Theta', 'Θ')
-    quants = Quantities.objects.filter(id__in=qids)
-    data = wdunit.representations_set.all()
-    usyss = wdunit.unitsystemswdunits_set.all()
-    qkinds = None
-    equsf = None
-    equst = None
-    corsf = None
-    corst = None
-    qsys = None
-    reps = {}
-    for rep in data:
-        sg = rep.strng.string
-        if rep.repsystem_id == 15:
-            sg = sg.replace('/', '-').replace('#', '%23')  # needed for IEC codes
-        st = rep.strng.status
-        if sg not in reps.keys():
-            reps.update({sg: {'status': st, 'enccount': 0, 'strng_id': 0, 'systems': []}})
-        sys = rep.repsystem
-        encs = rep.strng.encodings_set.all()
-        reps[sg]['enccount'] = encs.count()
-        if encs.count() > 0:
-            reps[sg]['strng_id'] = rep.strng.id
-        tmp = {'id': sys.id, 'name': sys.name, 'abbrev': sys.abbrev, 'path': sys.path, 'encs': encs}
-        reps[sg]['systems'].append(tmp)
-
-    return render(request, "../templates/units/view.html",
-                  {'unit': wdunit, 'reps': reps, 'qkinds': qkinds, 'usyss': usyss, 'equsf': equsf, 'equst': equst,
-                   'dv': dv, 'corsf': corsf, 'corst': corst, 'qsys': qsys, 'quants': quants})
+# def newview(request, uid: str = ''):
+#     """ view the different representations of a unit"""
+#     if isinstance(uid, str):
+#         try:
+#             unit = Units.objects.get(code=uid)
+#         except Units.DoesNotExist:
+#             return redirect('/')
+#
+#     qids = unit.wdquantswdunits_set.all().values_list('wdquant__quant__id', flat=True)
+#     dvs = wdunit.wdquantswdunits_set.all().values_list('wdquant__isq', flat=True)
+#     dvs = list(set(dvs))
+#     dv = dvs[0]
+#     dv = dv.replace('^', '').replace('{', '<sup>').replace('}', '</sup>').replace('\\Theta', 'Θ')
+#     quants = Quantities.objects.filter(id__in=qids)
+#     data = wdunit.representations_set.all()
+#     usyss = wdunit.unitsystemswdunits_set.all()
+#     qkinds = None
+#     equsf = None
+#     equst = None
+#     corsf = None
+#     corst = None
+#     qsys = None
+#     reps = {}
+#     for rep in data:
+#         sg = rep.strng.string
+#         if rep.repsystem_id == 15:
+#             sg = sg.replace('/', '-').replace('#', '%23')  # needed for IEC codes
+#         st = rep.strng.status
+#         if sg not in reps.keys():
+#             reps.update({sg: {'status': st, 'enccount': 0, 'strng_id': 0, 'systems': []}})
+#         sys = rep.repsystem
+#         encs = rep.strng.encodings_set.all()
+#         reps[sg]['enccount'] = encs.count()
+#         if encs.count() > 0:
+#             reps[sg]['strng_id'] = rep.strng.id
+#         tmp = {'id': sys.id, 'name': sys.name, 'abbrev': sys.abbrev, 'path': sys.path, 'encs': encs}
+#         reps[sg]['systems'].append(tmp)
+#
+#     return render(request, "../templates/units/view.html",
+#                   {'unit': unit, 'reps': reps, 'qkinds': qkinds, 'usyss': usyss, 'equsf': equsf, 'equst': equst,
+#                    'dv': dv, 'corsf': corsf, 'corst': corst, 'qsys': qsys, 'quants': quants})
 
 
 def search(request):
