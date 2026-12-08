@@ -25,7 +25,7 @@
                                 <br/>
                             {% endif %}
                             <b>Version</b>: {{ rsys.version }}<br/>
-                            <b>Status</b>: {{ rsys.status }} {% if rsys.status == 'legacy' %} (no longer maintained) {% endif %}<br/>
+                            <b>Status</b>: Available {% if rsys.status == 'legacy' %} No longer maintained {% endif %}<br/>
                             <b>Permalink</b>: <a href="/repsystems/view/{{ rsys.abbrev }}">https://umis.caco3consulting.com/repsystems/view/{{ rsys.abbrev }}</a><br/>
                         </div>
                         {% if reps %}
@@ -39,17 +39,16 @@
                             <div class="col-12 mt-1">
                             <table class="table table-sm table-striped mb-0">
                                 <tr>
-                                    <th class="col-3">Unit</th>
+                                    <th class="col-5">Unit</th>
                                     <th class="col-3">Type</th>
                                     <th class="col-4">Representation</th>
-                                    <th class="col-2">Status</th>
                                 </tr>
                             </table>
                             <div class="table-responsive-rs-view">
                                 <table class="table table-sm table-striped mb-0">
                                     {% for rep in reps %}
                                         <tr class="fs-7 units item" data-content="{{ rep.unit.name|lower }}">
-                                            <td class="col-3"><a href="/units/view/{{ rep.unit_id }}">{{ rep.unit.name }}</a></td>
+                                            <td class="col-5"><a href="/units/view/{{ rep.unit_id }}">{{ rep.unit.name }}</a></td>
                                             <td class="col-3">{{ rep.unit.type }}</td>
                                             <td class="col-4">{{ rep.strng.string|safe }}
                                                 {% if rsys.path %}
@@ -60,7 +59,6 @@
                                                     {% endif %}
                                                 {% endif %}
                                             </td>
-                                            <td class="col-2">{{ rep.status }}</td>
                                         </tr>
                                     {% endfor %}
                                 </table>

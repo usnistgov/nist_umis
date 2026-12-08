@@ -10,19 +10,15 @@ def index(request):
     return render(request, "../templates/repsystems/index.html", {'rsyss': rsyss})
 
 
-def view(request, rsid):
+def view(request, rsid: str = ''):
     """ get data about a representation system and the unit representations in the db """
-    if rsid.isdigit():
-        rsys = Repsystems.objects.get(id=rsid)
-    elif type(rsid) is str:
+    if type(rsid) is str and str != '':
         rsys = Repsystems.objects.get(abbrev=rsid)
     else:
-        rsys = None
-    if rsys is None:
         return render(request, '/')
-    port = request.META['SERVER_PORT']
-    reps = rsys.representations_set.filter(checked='yes').order_by('unit__name')
-    return render(request, "../templates/repsystems/view.html", {'rsys': rsys, 'reps': reps, 'port': port})
+
+    reps = rsys.representations_set.filter(checked='yes', status='definitive').order_by('unit__name')
+    return render(request, "../templates/repsystems/view.html", {'rsys': rsys, 'reps': reps})
 
 
 def units(request, rsid):

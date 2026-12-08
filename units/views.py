@@ -15,20 +15,20 @@ def oldindex(request):
     return render(request, "../templates/units/oldindex.html", {'quants': quants})
 
 
-def newindex(request):
-    """ new index function getting data from wikidata tables"""
-    raw = Wdunits.objects.all().order_by('wdclass__quant', 'unit')
-    data = {}
-    for u in raw:
-        # print(u.wdclass.__dict__)
-        qujoins = u.wdquantswdunits_set.all()
-        for qujoin in qujoins:
-            quant = qujoin.wdquant.name
-            if quant not in data.keys():
-                data.update({quant: []})
-            unit = {'id': u.id, 'name': u.unit}
-            data[quant].append(unit)
-    return render(request, "../templates/units/index.html", {'data': data})
+# def newindex(request):
+#     """ new index function getting data from wikidata tables"""
+#     raw = Wdunits.objects.all().order_by('wdclass__quant', 'unit')
+#     data = {}
+#     for u in raw:
+#         # print(u.wdclass.__dict__)
+#         qujoins = u.wdquantswdunits_set.all()
+#         for qujoin in qujoins:
+#             quant = qujoin.wdquant.name
+#             if quant not in data.keys():
+#                 data.update({quant: []})
+#             unit = {'id': u.id, 'name': u.unit}
+#             data[quant].append(unit)
+#     return render(request, "../templates/units/index.html", {'data': data})
 
 
 def oldview(request, uid: str = ''):
@@ -139,7 +139,7 @@ def search(request):
         hits = {'units': {}, 'quants': {}, 'reps': {}}
 
         # find units with term in unit name
-        units = Wdunits.objects.filter(unit__icontains=term)
+        units = Units.objects.filter(name__icontains=term)
         if units:
             for unit in units:
                 hits['units'].update({unit.id: unit.unit})

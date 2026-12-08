@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-he7e)w079cm_z1f*bx4v+o&s_&(=wgbe1+s@n@57s&dbppj7xf
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'umis.caco3consulting.com']
 
 # cors setup
 CORS_ALLOWED_ORIGINS = [
@@ -138,6 +138,7 @@ USE_TZ = True
 # the static folder is outside the django apps folders, under the root of the project
 # STATIC_ROOT = '/home5/cacocons/projects/umis/static'
 # STATIC_URL is used to know where stat files are in each app
+STATIC_ROOT = '/home5/cacocons/projects/umis/static'
 STATIC_URL = 'static/'
 
 # Default primary key field type

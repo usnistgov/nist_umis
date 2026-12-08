@@ -428,7 +428,6 @@ class Representations(models.Model):
         return f'{self.strng.string}'
 
 
-# currently not used
 class Quantities(models.Model):
     # duplicate of Qudtqkinds 112326
     name = models.CharField(max_length=128, null=True)

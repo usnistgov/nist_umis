@@ -15,7 +15,7 @@
                                     <td><b>{{ dom.title }}</b>:
                                         {% for rep in dom.repsystems_set.all %}
                                             {% if rep.status != 'legacy' %}
-                                            <a href="/repsystems/view/{{ rep.id }}">{{ rep.name }}</a>{% if not forloop.last %}, {% endif %}
+                                                <a href="{% url 'repsystem view' rep.abbrev %}">{{ rep.name }}</a>{% if not forloop.last %}, {% endif %}
                                             {% endif %}
                                         {% endfor %}
                                     </td>
