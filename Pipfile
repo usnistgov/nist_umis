@@ -5,15 +5,14 @@ name = "pypi"
 
 [packages]
 django-cors-headers = "*"
-beautifulsoup4 = "==4.15.0"
-soupsieve = "==3.0.3"
 typing-extensions = "==4.16.0"
 pylatexenc = "==2.11"
 pyparsing = "==3.3.3"
 pymysql = "==1.2.4"
 pytz = "==2026.6"
 django = "==6.1.4"
-fastmcp = "==4.2.7"
+mcp = "*"
+fastmcp = "*"
 
 [dev-packages]
 
