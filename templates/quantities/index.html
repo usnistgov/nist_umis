@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+ {% extends 'base.html' %}
 {% block title %} Quantities {% endblock %}
 {% block header %} Quantities {% endblock %}
 {% block content %}
@@ -17,7 +17,7 @@
                         <table class="table table-sm table-striped fs-6">
                             {% for quant in quants %}
                                 <tr class="item" data-content="{{ quant.name|lower }}">
-                                    <td class="col-4"><a href="/quantities/view/{{ quant.id }}">{{ quant.name }}</a></td>
+                                    <td class="col-4"><a href="{% url 'quantity view' quant.code %}">{{ quant.name }}</a></td>
                                     <td class="col-8">
                                         {% if quant.sysml_defn %}
                                             {{ quant.sysml_defn|truncatewords:32 }}

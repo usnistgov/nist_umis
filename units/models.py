@@ -437,7 +437,7 @@ class Quantities(models.Model):
     units = models.CharField(max_length=512, null=True)
     description = models.TextField(null=True)
     text = models.TextField(null=True)
-    # qkind = models.ForeignKey(Quantitykinds, on_delete=models.PROTECT, db_column='qkind_id')
+    qkind = models.ForeignKey(Quantitykinds, on_delete=models.PROTECT, db_column='qkind_id')
     dimvector = models.CharField(max_length=64, null=True)
     ddimvector = models.CharField(max_length=64, null=True)
     ndimvector = models.CharField(max_length=64, null=True)

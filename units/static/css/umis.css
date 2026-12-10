@@ -6,6 +6,11 @@
     background-color: #fcb0af;
 }
 
+.bg-lightblue, .btn-lightblue {
+    background-color: lightblue;
+}
+
+
 .redtext {
     color: #ff0000;
 }

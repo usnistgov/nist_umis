@@ -7,7 +7,7 @@
         <div class="col-12">
             <div class="card card-success">
                 <div class="card-header">
-                    <a type="button" href="/repsystems" class="btn btn-lightgrn btn-xs float-end">Back to the Index</a>
+                    <a type="button" href="{% url 'repsystem index' %}" class="btn btn-lightgrn btn-xs float-end">Back to the Index</a>
                     <h5 class="card-title mb-0">Unit Representation System: {{ rsys.name }}</h5>
                 </div>
                 <div class="card-body">
@@ -38,37 +38,37 @@
                                 <input id="listsrc" placeholder="Search units (or scroll)" class="form-control form-control-sm float-end col-3" data-search-override="true" type="text"/>
                             </div>
                             <div class="col-12 mt-1">
-                            <table class="table table-sm table-striped mb-0">
-                                <tr>
-                                    <th class="col-5">Unit</th>
-                                    <th class="col-2">Type</th>
-                                    <th class="col-5">{% if rsys.ns %}Persistent Identifier{% else %}Representation{% endif %}</th>
-                                </tr>
-                            </table>
-                            <div class="table-responsive-rs-view">
                                 <table class="table table-sm table-striped mb-0">
-                                    {% for rep in reps %}
-                                        <tr class="fs-7 units item" data-content="{{ rep.unit.name|lower }}">
-                                            <td class="col-5"><a href="{% url 'unit view' rep.unit.code %}">{{ rep.unit.name }}</a></td>
-                                            <td class="col-2">{{ rep.unit.type }}</td>
-                                            <td class="col-5">
-                                                {% if rsys.path %}
-                                                    {% if rsys.id == 15 %}
-                                                        {{ rep.iecuid|urldecode|replace:"-,/" }} (<a href="{{ rsys.path }}{{ rep.iecuid }}" target="_blank">source</a><span class='bi bi-link-45deg'></span>)
-                                                    {% else %}
-                                                        {% if rsys.ns %}
-                                                            <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.ns }}:{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
+                                    <tr>
+                                        <th class="col-5">Unit</th>
+                                        <th class="col-2">Type</th>
+                                        <th class="col-5">{% if rsys.ns %}Persistent Identifier{% else %}Representation{% endif %}</th>
+                                    </tr>
+                                </table>
+                                <div class="table-responsive-rs-view">
+                                    <table class="table table-sm table-striped mb-0">
+                                        {% for rep in reps %}
+                                            <tr class="fs-7 units item" data-content="{{ rep.unit.name|lower }}">
+                                                <td class="col-5"><a href="{% url 'unit view' rep.unit.code %}">{{ rep.unit.name }}</a></td>
+                                                <td class="col-2">{{ rep.unit.type }}</td>
+                                                <td class="col-5">
+                                                    {% if rsys.path %}
+                                                        {% if rsys.id == 15 %}
+                                                            {{ rep.iecuid|urldecode|replace:"-,/" }} (<a href="{{ rsys.path }}{{ rep.iecuid }}" target="_blank">source</a><span class='bi bi-link-45deg'></span>)
                                                         {% else %}
-                                                            <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.path }}{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
+                                                            {% if rsys.ns %}
+                                                                <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.ns }}:{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
+                                                            {% else %}
+                                                                <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.path }}{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
+                                                            {% endif %}
                                                         {% endif %}
                                                     {% endif %}
-                                                {% endif %}
-                                            </td>
-                                        </tr>
-                                    {% endfor %}
-                                </table>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </table>
+                                </div>
                             </div>
-                        </div>
                         {% endif %}
                     </div>
                 </div>

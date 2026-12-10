@@ -6,27 +6,28 @@
 	<div class="col-12">
         <div class="card card-success">
             <div class="card-header">
-                <a type="button" href="{% url 'api unit view' unit.id %}" class="btn btn-lightgrn btn-xs float-end">API</a>
-                <h4 class="card-title mb-0">Unit: {{ unit.name }} {{ unit.unit }}</h4>
+                <h4 class="card-title mb-0 float-start">Unit: {{ unit.name }} {{ unit.unit }}</h4>
+                <a type="button" href="{% url 'unit index' %}" class="btn btn-lightgrn btn-xs ms-5 float-end">Back to the Index</a>
+                <a type="button" href="{% url 'api unit view' unit.id %}" class="btn btn-lightblue btn-xs me-5 float-end">API</a>&nbsp;
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-5">
                         {% if usyss %}
                             <b>Unit System{% if usyss.count > 1 %}s{% endif %}</b>:
-                            {% for sys in usyss %}{% if forloop.counter > 1 %}, {% endif %}<a href="/unitsystems/view/{{ sys.usys.id }}">{{ sys.usys.abbrev }}</a>{% endfor %}
+                            {% for sys in usyss %}{% if forloop.counter > 1 %}, {% endif %}<a href="{% url 'unitsystem view' sys.usys.abbrev %}">{{ sys.usys.abbrev }}</a>{% endfor %}
                         {% elif unit.usysts.all %}
                             <b>Unit System{% if unit.usysts.all|length > 1 %}s{% endif %}</b>:
                             {% for usys in unit.usysts.all %}
                                 <a href="{% url 'unit view' usys.id %}">{{ usys.name }}</a> {% if not forloop.last %}, {% endif %}
                             {% endfor %}
                         {% elif usys %}
-                            <a href="{% url 'unitsystems view' usys.id %}">{{ usys.name }}</a>
+                            <a href="{% url 'unitsystem view' usys.id %}">{{ usys.name }}</a>
                         {% endif %}
                         <br/>
                         <b>Unit Type</b>: {{ unit.type }}{{ unit.sitype.silabel }}<br/>
                         {% if qsys %}
-                            <b>Quantity System</b>: <a href="{% url 'quantity system view' qsys.id %}">{{ qsys.name }}</a><br/>
+                            <b>Quantity System</b>: <a href="{% url 'quantitysystem view' qsys.id %}">{{ qsys.name }}</a><br/>
                         {% endif %}
                         {% if qkinds %}
                             <b>Quantity Kind(s)</b>:

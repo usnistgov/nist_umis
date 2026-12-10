@@ -4,6 +4,6 @@ from unitsystems import views
 
 
 urlpatterns = [
-    path("", views.index, name='unit system index'),
-    path("view/<usid>", views.view, name='unit system view'),
+    path("", views.index, name='unitsystem index'),
+    path("view/<str:usid>", views.view, name='unitsystem view'),
 ]

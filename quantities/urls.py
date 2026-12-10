@@ -5,5 +5,5 @@ from quantities import views
 
 urlpatterns = [
     path("", views.index, name='quantity index'),
-    path("view/<qid>", views.view, name='quantity view'),
+    path("view/<str:qid>", views.view, name='quantity view'),
 ]
