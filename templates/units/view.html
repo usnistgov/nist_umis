@@ -6,7 +6,7 @@
 	<div class="col-12">
         <div class="card card-success">
             <div class="card-header">
-                <a type="button" href="/api/units/view/{{ unit.id }}" class="btn btn-lightgrn btn-xs float-end">API</a>
+                <a type="button" href="{% url 'api unit view' unit.id %}" class="btn btn-lightgrn btn-xs float-end">API</a>
                 <h4 class="card-title mb-0">Unit: {{ unit.name }} {{ unit.unit }}</h4>
             </div>
             <div class="card-body">
@@ -21,17 +21,17 @@
                                 <a href="{% url 'unit view' usys.id %}">{{ usys.name }}</a> {% if not forloop.last %}, {% endif %}
                             {% endfor %}
                         {% elif usys %}
-                            <a href="/unitsystems/view/{{ usys.id }}">{{ usys.name }}</a>
+                            <a href="{% url 'unitsystems view' usys.id %}">{{ usys.name }}</a>
                         {% endif %}
                         <br/>
                         <b>Unit Type</b>: {{ unit.type }}{{ unit.sitype.silabel }}<br/>
                         {% if qsys %}
-                            <b>Quantity System</b>: <a href="/quantitysystems/view/{{ qsys.id }}">{{ qsys.name }}</a><br/>
+                            <b>Quantity System</b>: <a href="{% url 'quantity system view' qsys.id %}">{{ qsys.name }}</a><br/>
                         {% endif %}
                         {% if qkinds %}
                             <b>Quantity Kind(s)</b>:
                             {% for qkind in qkinds %}
-                                <a href="/quantitykinds/view/{{ qkind.quantitykind.id }}">{{ qkind.quantitykind.name }}</a>{% if not forloop.last %}, {% endif %}
+                                <a href="{% url 'quantitykind view' qkind.id %}">{{ qkind.name }}</a>{% if not forloop.last %}, {% endif %}
                             {% endfor %}
                         <br/>
                         {% endif %}
@@ -41,7 +41,7 @@
                         {% if quants|length > 0 %}
                             <b><em>Quantities that are measured in this unit</em></b><br/>
                             {% for quant in quants %}
-                                <a href="/quantities/view/{{ quant.id }}{{ quant.quant.id }}" class="btn btn-xs btn-success m-1">{{ quant.name }}{{ quant.wdquant.name }}</a>
+                                <a href="{% url 'quantity view' quant.id %}" class="btn btn-xs btn-success m-1">{{ quant.name }}</a>
                             {% endfor %}
                         {% endif %}
                     </div>
@@ -67,16 +67,11 @@
                             </tr>
                             {% for strng, data in reps.items %}
                                 <tr class="fs-7">
-                                    <td>
-                                        {{ strng }}
-                                        {% if data.enccount > 100 %}
-                                            &nbsp;(<a href="/encodings/view/{{ data.strng_id }}">encodings</a>)
-                                        {% endif %}
-                                    </td>
+                                    <td>{{ strng }}</td>
                                     <td>{{ data.status }}</td>
                                     <td>
                                         {% for sys in data.systems %}
-                                            <a href="/repsystems/view/{{ sys.id }}">{{ sys.name }} ({{ sys.abbrev }})</a>
+                                            <a href="{% url 'repsystem view' sys.abbrev %}">{{ sys.name }} ({{ sys.abbrev }})</a>
                                             {% if sys.path and sys.id != 25 %}
                                                 (<a href="{{ sys.path }}{{ strng }}" target="_blank">definition</a><span class='bi bi-link-45deg'></span>)
                                             {% endif %}
@@ -87,94 +82,6 @@
                             {% endfor %}
                         </table>
                     </div>
-                    {% if equsf or equst %}
-                    <div class="col-12">
-                        <h5>Equivalent Units</h5>
-                        <table class="table table-striped">
-                            <tr>
-                                <th class="col-md-2">From</th>
-                                <th class="col-md-2">Factor</th>
-                                <th class="col-md-2">To</th>
-                            </tr>
-                            {% if equsf %}
-                                {% for equf in equsf %}
-                                <tr class="fs-7">
-                                    <td>{{ equf.fromunit.name }}</td>
-                                    <td>
-                                        {% if equf.factor %}
-                                            {{ equf.factor }}
-                                        {% endif %}
-                                        {% if equf.prefix %}
-                                            {{ equf.prefix.value }}
-                                        {% endif %}
-                                    </td>
-                                    <td>{{ equf.tounit.name }}</td>
-                                </tr>
-                                {% endfor %}
-                            {% endif %}
-                            {% if equst %}
-                                {% for equt in equst %}
-                                <tr class="fs-7">
-                                    <td>{{ equt.tounit.name }}</td>
-                                    <td>
-                                        {% if equt.factor %}
-                                            {{ equt.factor }}
-                                        {% endif %}
-                                        {% if equt.prefix %}
-                                            {{ equt.prefix.inverse }}
-                                        {% endif %}
-                                    </td>
-                                    <td>{{ equt.fromunit.name }}</td>
-                                </tr>
-                                {% endfor %}
-                            {% endif %}
-                        </table>
-                    </div>
-                    {% endif %}
-                    {% if corsf or corst %}
-                    <div class="col-12">
-                        <h5>Corresponding Units</h5>
-                        <table class="table table-striped">
-                            <tr>
-                                <th class="col-md-2">From</th>
-                                <th class="col-md-2">Factor</th>
-                                <th class="col-md-2">To</th>
-                            </tr>
-                            {% if corsf %}
-                                {% for corf in corsf %}
-                                <tr class="fs-7">
-                                    <td>{{ corf.fromunit.name }}</td>
-                                    <td>
-                                        {% if corf.factor %}
-                                            {{ corf.factor }}
-                                        {% endif %}
-                                        {% if corf.prefix %}
-                                            {{ corf.prefix.value }}
-                                        {% endif %}
-                                    </td>
-                                    <td>{{ corf.tounit.name }}</td>
-                                </tr>
-                                {% endfor %}
-                            {% endif %}
-                            {% if corst %}
-                                {% for cort in corst %}
-                                <tr class="fs-7">
-                                    <td>{{ cort.tounit.name }}</td>
-                                    <td>
-                                        {% if cort.factor %}
-                                            1/{{ cort.factor }}
-                                        {% endif %}
-                                        {% if cort.prefix %}
-                                            {{ cort.prefix.inverse }}
-                                        {% endif %}
-                                    </td>
-                                    <td>{{ cort.fromunit.name }}</td>
-                                </tr>
-                                {% endfor %}
-                            {% endif %}
-                        </table>
-                    </div>
-                    {% endif %}
                 </div>
             </div>
         </div>

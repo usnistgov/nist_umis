@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% block title %} Representation System {% endblock %}
 {% block header %} Representation System {% endblock %}
+{% load umis_filters %}
 {% block content %}
     <div class="row" style="margin-top: 10px;">
-        <div class="col-10 offset-1">
+        <div class="col-12">
             <div class="card card-success">
                 <div class="card-header">
                     <a type="button" href="/repsystems" class="btn btn-lightgrn btn-xs float-end">Back to the Index</a>
@@ -25,7 +26,7 @@
                                 <br/>
                             {% endif %}
                             <b>Version</b>: {{ rsys.version }}<br/>
-                            <b>Status</b>: Available {% if rsys.status == 'legacy' %} No longer maintained {% endif %}<br/>
+                            <b>Status</b>: {% if rsys.status == 'legacy' %} No longer maintained {% else %} Available {% endif %}<br/>
                             <b>UMIS Permalink</b>: <a href="{% url 'repsystem view' rsys.abbrev %}">https://umis.caco3consulting.com/repsystems/view/{{ rsys.abbrev }}</a><br/>
                         </div>
                         {% if reps %}
@@ -39,23 +40,27 @@
                             <div class="col-12 mt-1">
                             <table class="table table-sm table-striped mb-0">
                                 <tr>
-                                    <th class="col-4">Unit</th>
-                                    <th class="col-3">Type</th>
-                                    <th class="col-5">Persistent Identifier</th>
+                                    <th class="col-5">Unit</th>
+                                    <th class="col-2">Type</th>
+                                    <th class="col-5">{% if rsys.ns %}Persistent Identifier{% else %}Representation{% endif %}</th>
                                 </tr>
                             </table>
                             <div class="table-responsive-rs-view">
                                 <table class="table table-sm table-striped mb-0">
                                     {% for rep in reps %}
                                         <tr class="fs-7 units item" data-content="{{ rep.unit.name|lower }}">
-                                            <td class="col-4"><a href="{% url 'unit view' rep.unit.code %}">{{ rep.unit.name }}</a></td>
-                                            <td class="col-3">{{ rep.unit.type }}</td>
+                                            <td class="col-5"><a href="{% url 'unit view' rep.unit.code %}">{{ rep.unit.name }}</a></td>
+                                            <td class="col-2">{{ rep.unit.type }}</td>
                                             <td class="col-5">
                                                 {% if rsys.path %}
                                                     {% if rsys.id == 15 %}
-                                                        <a href="{{ rsys.path }}{{ rep.iecuid }}" target="_blank">{{ rsys.path }}{{ rep.iecuid }}</a><span class='bi bi-link-45deg'></span>
+                                                        {{ rep.iecuid|urldecode|replace:"-,/" }} (<a href="{{ rsys.path }}{{ rep.iecuid }}" target="_blank">source</a><span class='bi bi-link-45deg'></span>)
                                                     {% else %}
-                                                        <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.path }}{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
+                                                        {% if rsys.ns %}
+                                                            <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.ns }}:{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
+                                                        {% else %}
+                                                            <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.path }}{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
+                                                        {% endif %}
                                                     {% endif %}
                                                 {% endif %}
                                             </td>

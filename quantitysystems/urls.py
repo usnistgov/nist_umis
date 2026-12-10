@@ -5,5 +5,5 @@ from quantitysystems import views
 
 urlpatterns = [
     path("", views.index, name='quantity system index'),
-    # path("view/<qsid>", views.view, name='quantity system view'),
+    path("view/<str:qsid>", views.view, name='quantity system view'),
 ]

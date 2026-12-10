@@ -240,6 +240,7 @@ class Isoquantities(models.Model):
 
 class Repsystems(models.Model):
     name = models.CharField(max_length=128)
+    ns = models.CharField(max_length=8, null=True)
     abbrev = models.CharField(max_length=16, null=True)
     description = models.TextField(max_length=1024, null=True)
     version = models.CharField(max_length=32, null=True)
