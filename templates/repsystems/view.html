@@ -14,15 +14,15 @@
                     <div class="row">
                         <div class="col-12">
                             <b>Description</b>: {{ rsys.description }}<br/>
-                            <b>System Type</b>: {{ rsys.type }}<br/>
+                            <b>System Type</b>: {{ rsys.type|first }}<br/>
                             {% if rsys.domain %}
                                 <b>Domain</b>: {{ rsys.domain.title }}<br/>
                             {% endif %}
                             {% if rsys.site or rsys.repo or rsys.src %}
                                 <b>Links</b>:
                                 {% if rsys.site %}<a href="{{ rsys.site }}" target="_blank">Website</a>{% endif %}
-                                {% if rsys.repo %} <a href="{{ rsys.repo }}" target="_blank">Repository</a>{% endif %}
-                                {% if rsys.src %} <a href="{{ rsys.src }}" target="_blank">Source</a>{% endif %}
+                                {% if rsys.repo %}&nbsp;&bullet;&nbsp;<a href="{{ rsys.repo }}" target="_blank">Repository</a>{% endif %}
+                                {% if rsys.src %}&nbsp;&bullet;&nbsp;<a href="{{ rsys.src }}" target="_blank">Source</a>{% endif %}
                                 <br/>
                             {% endif %}
                             <b>Version</b>: {{ rsys.version }}<br/>
@@ -55,6 +55,8 @@
                                                     {% if rsys.path %}
                                                         {% if rsys.id == 15 %}
                                                             {{ rep.iecuid|urldecode|replace:"-,/" }} (<a href="{{ rsys.path }}{{ rep.iecuid }}" target="_blank">source</a><span class='bi bi-link-45deg'></span>)
+                                                        {% elif rsys.id == 16 %}
+                                                            <a href="{{ rsys.path }}{{ rep.strng.string }}/" target="_blank">{{ rsys.ns }}:{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
                                                         {% else %}
                                                             {% if rsys.ns %}
                                                                 <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.ns }}:{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
@@ -62,6 +64,8 @@
                                                                 <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.path }}{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
                                                             {% endif %}
                                                         {% endif %}
+                                                    {% else %}
+                                                        {{ rep.strng.string|safe }}
                                                     {% endif %}
                                                 </td>
                                             </tr>
