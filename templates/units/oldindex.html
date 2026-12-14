@@ -23,7 +23,7 @@
                                         <td><b>{{ quant.name }}</b>:
                                             <span class="units">
                                                 {% for unit in quant.unts.all %}
-                                                    <a class="unit item" data-content="{{ unit.name|lower }}" href="/units/view/{{ unit.code }}"> {{ unit.name }} </a>
+                                                    <a class="unit item" data-content="{{ unit.name|lower }}" href="{% url 'unit view' unit.code %}"> {{ unit.name }} </a>
                                                 {% endfor %}
                                             </span>
                                         </td>

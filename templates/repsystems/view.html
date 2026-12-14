@@ -14,7 +14,7 @@
                     <div class="row">
                         <div class="col-12">
                             <b>Description</b>: {{ rsys.description }}<br/>
-                            <b>System Type</b>: {{ rsys.type|first }}<br/>
+                            <b>System Type</b>: {{ rsys.type|capfirst }}<br/>
                             {% if rsys.domain %}
                                 <b>Domain</b>: {{ rsys.domain.title }}<br/>
                             {% endif %}
@@ -57,6 +57,8 @@
                                                             {{ rep.iecuid|urldecode|replace:"-,/" }} (<a href="{{ rsys.path }}{{ rep.iecuid }}" target="_blank">source</a><span class='bi bi-link-45deg'></span>)
                                                         {% elif rsys.id == 16 %}
                                                             <a href="{{ rsys.path }}{{ rep.strng.string }}/" target="_blank">{{ rsys.ns }}:{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
+                                                        {% elif rsys.id == 19 %}
+                                                            <a href="{{ rsys.path }}{{ rep.strng.string|unitsml }}/" target="_blank">{{ rsys.path }}{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>
                                                         {% else %}
                                                             {% if rsys.ns %}
                                                                 <a href="{{ rsys.path }}{{ rep.strng.string }}" target="_blank">{{ rsys.ns }}:{{ rep.strng.string }}</a><span class='bi bi-link-45deg'></span>

@@ -19,3 +19,12 @@ def replace(value, arg):
         return value
     old, new = arg.split(",", 1)
     return value.replace(old, new)
+
+
+@register.filter
+def unitsml(value):
+    """
+    Converts primary identifier (u:xxxxx) to format for URL resolution
+    Usage: {{ value|unitsml}} Example: u:mil (length) -> u_mil__length_
+    """
+    return value.replace(" ", "_").replace(":", "_").replace("(", "_").replace(")", "_")
