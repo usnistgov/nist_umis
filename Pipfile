@@ -12,7 +12,8 @@ pymysql = "==1.2.4"
 pytz = "==2026.6"
 django = "==6.1.4"
 mcp = "*"
-fastmcp = "*"
+mlcroissant = "1.1.1"
+fastmcp = "==4.2.10"
 
 [dev-packages]
 

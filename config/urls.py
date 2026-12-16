@@ -27,5 +27,5 @@ urlpatterns = [
     path('repsystems/', include('repsystems.urls')),
     path('quantities/', include('quantities.urls')),
     path('representations/', include('representations.urls')),
-    path('vectors/', include('vectors.urls'))
+    path('vectors/', include('vectors.urls')),
 ]

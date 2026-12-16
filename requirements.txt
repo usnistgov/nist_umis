@@ -1,3 +1,6 @@
 Django==6.1.4
 PyMySQL==1.2.4
 django-cors-headers==4.9.0
+fastmcp==4.2.10
+mcp==2.3.0
+mlcroissant==1.1.1

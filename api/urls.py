@@ -11,6 +11,6 @@ urlpatterns = [
     path("units/view/<uid>", views.unitview, name='api unit view'),
     path("units/search/", views.search, name='api unit search'),
     path("units/crosswalk/<sys1id>/<sys2id>", uviews.crosswalk, name='api unit crosswalk'),
-    path('croissant.json', views.CroissantView.as_view(), name='api croissant-metadata'),
+    path('croissant.json', views.croissant, name='croissant'),
 
 ]

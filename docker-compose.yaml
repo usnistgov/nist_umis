@@ -4,10 +4,10 @@ services:
     container_name: django_mysql_db
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: django_db
-      MYSQL_USER: django_user
-      MYSQL_PASSWORD: django_password
-      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     ports:
       - "3306:3306"
     volumes:
@@ -20,18 +20,19 @@ services:
 
   web:
     build: .
+    env_file: .env
     container_name: django_web
-    command: python manage.py runserver 0.0.0.0:8000
+    command: python manage.py runserver 0.0.0.0:8001
     volumes:
-      - .:/app
+      - ./:/app
     ports:
-      - "8000:8000"
+      - "8001:8001"
     environment:
-      DB_NAME: django_db
-      DB_USER: django_user
-      DB_PASSWORD: django_password
-      DB_HOST: db
-      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
     depends_on:
       db:
         condition: service_healthy

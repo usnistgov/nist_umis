@@ -1,0 +1,256 @@
+{
+    "@context": {
+        "@language": "en",
+        "@vocab": "https://schema.org/",
+        "citeAs": "cr:citeAs",
+        "column": "cr:column",
+        "conformsTo": "dct:conformsTo",
+        "cr": "http://mlcommons.org/croissant/",
+        "rai": "http://mlcommons.org/croissant/RAI/",
+        "data": {
+            "@id": "cr:data",
+            "@type": "@json"
+        },
+        "dataType": {
+            "@id": "cr:dataType",
+            "@type": "@vocab"
+        },
+        "dct": "http://purl.org/dc/terms/",
+        "equivalentProperty": "cr:equivalentProperty",
+        "examples": {
+            "@id": "cr:examples",
+            "@type": "@json"
+        },
+        "extract": "cr:extract",
+        "field": "cr:field",
+        "fileProperty": "cr:fileProperty",
+        "fileObject": "cr:fileObject",
+        "fileSet": "cr:fileSet",
+        "format": "cr:format",
+        "includes": "cr:includes",
+        "isLiveDataset": "cr:isLiveDataset",
+        "jsonPath": "cr:jsonPath",
+        "key": "cr:key",
+        "md5": "cr:md5",
+        "parentField": "cr:parentField",
+        "path": "cr:path",
+        "recordSet": "cr:recordSet",
+        "references": "cr:references",
+        "regex": "cr:regex",
+        "repeated": "cr:repeated",
+        "replace": "cr:replace",
+        "samplingRate": "cr:samplingRate",
+        "sc": "https://schema.org/",
+        "separator": "cr:separator",
+        "source": "cr:source",
+        "subField": "cr:subField",
+        "transform": "cr:transform"
+    },
+    "@type": "sc:Dataset",
+    "name": "units-dataset",
+    "description": "Dataset exported from Django models.",
+    "conformsTo": "http://mlcommons.org/croissant/1.0",
+    "citeAs": "@misc{django_export, title={Dataset Export}}",
+    "license": "https://creativecommons.org",
+    "version": "1.0.0",
+    "distribution": [
+        {
+            "@type": "cr:FileObject",
+            "@id": "units-csv",
+            "name": "units.csv",
+            "contentUrl": "units.csv",
+            "encodingFormat": "text/csv",
+            "sha256": "de046359fc6f8c0e873d7c848203a2462d6f7b34a4d7e88453b2f886d83b9744"
+        }
+    ],
+    "recordSet": [
+        {
+            "@type": "cr:RecordSet",
+            "@id": "records",
+            "name": "records",
+            "description": "Records exported from Units",
+            "field": [
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/name",
+                    "name": "name",
+                    "description": "The name field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "name"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/code",
+                    "name": "code",
+                    "description": "The code field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "code"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/prevcode",
+                    "name": "prevcode",
+                    "description": "The prevcode field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "prevcode"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/description",
+                    "name": "description",
+                    "description": "The description field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "description"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/prefix",
+                    "name": "prefix",
+                    "description": "The prefix field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "prefix"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/factor",
+                    "name": "factor",
+                    "description": "The factor field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "factor"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/url",
+                    "name": "url",
+                    "description": "The url field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "url"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/type",
+                    "name": "type",
+                    "description": "The type field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "type"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/shortcode",
+                    "name": "shortcode",
+                    "description": "The shortcode field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "shortcode"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/alt_shortcode",
+                    "name": "alt_shortcode",
+                    "description": "The alt_shortcode field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "alt_shortcode"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/checked",
+                    "name": "checked",
+                    "description": "The checked field",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "checked"
+                        }
+                    }
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "records/updated",
+                    "name": "updated",
+                    "description": "The updated field",
+                    "dataType": "sc:Date",
+                    "source": {
+                        "fileObject": {
+                            "@id": "units-csv"
+                        },
+                        "extract": {
+                            "column": "updated"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
