@@ -1,0 +1,50 @@
+name: mysql.yml
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows manual triggering from the GitHub UI
+
+permissions:
+  contents: write # Required to push commits back to the repo
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MySQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mysql-client
+
+      - name: Dump MySQL database
+        env:
+          MYSQL_PWD: ${{ secrets.DB_PASS }}
+        run: |
+          mkdir -p backups
+          mysqldump -h "${{ secrets.DB_HOST }}" \
+                    -P "${{ secrets.DB_PORT }}" \
+                    -u "${{ secrets.DB_USER }}" \
+                    --single-transaction \
+                    --quick \
+                    --lock-tables=false \
+                    "${{ secrets.DB_NAME }}" | gzip > backups/umis_backup.sql.gz
+
+      - name: Commit and push backup
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add backups/umis_backup.sql.gz
+          
+          # Only commit if the database dump actually changed
+          if git diff --staged --quiet; then
+            echo "No changes to the database dump."
+          else
+            git commit -m "chore: update database backup ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
