@@ -21,8 +21,8 @@
                             {% if rsys.site or rsys.repo or rsys.src %}
                                 <b>Links</b>:
                                 {% if rsys.site %}<a href="{{ rsys.site }}" target="_blank">Website</a>{% endif %}
-                                {% if rsys.repo %}&nbsp;&bullet;&nbsp;<a href="{{ rsys.repo }}" target="_blank">Repository</a>{% endif %}
-                                {% if rsys.src %}&nbsp;&bullet;&nbsp;<a href="{{ rsys.src }}" target="_blank">Source</a>{% endif %}
+                                {% if rsys.repo %}&bullet;&nbsp;<a href="{{ rsys.repo }}" target="_blank">Repository</a>{% endif %}
+                                {% if rsys.src %}&bullet;&nbsp;<a href="{{ rsys.src }}" target="_blank">Source</a>{% endif %}
                                 <br/>
                             {% endif %}
                             <b>Version</b>: {{ rsys.version }}<br/>

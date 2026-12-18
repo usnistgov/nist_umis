@@ -67,7 +67,7 @@ def oldview(request, uid: str = ''):
         typ = types[0]
     else:
         typ = None
-    data = unit.reps.all().filter(repsystem_id__isnull=False). \
+    data = unit.reps.all().filter(repsystem_id__isnull=False, status='definitive'). \
         order_by('strng__string').exclude(repsystem__status='legacy')
     reps = {}
     for rep in data:
